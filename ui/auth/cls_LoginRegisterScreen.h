@@ -8,7 +8,7 @@ using namespace std;
 
 class cls_LoginRegisterScreen : protected cls_Screen {
 public:
-    static void ShowLoginRegisterScreen(const string& fileName = "LoginRegister.txt") {
+    static void ShowLoginRegisterScreen(const string& fileName = "storage/LoginRegister.txt") {
         if (!_CheckAccessRights(cls_Employee::Permissions::Show_Login_Register)) {
             return;
         }

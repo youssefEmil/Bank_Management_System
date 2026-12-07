@@ -17,7 +17,7 @@ private:
 
 public:
     // ================= Clients =================
-    static bool AddClientToFile(const cls_Client& client, const string& fileName = "Clients.txt") {
+    static bool AddClientToFile(const cls_Client& client, const string& fileName = "storage/Clients.txt") {
         fstream file;
         file.open(fileName, ios::out | ios::app);
         if (file.is_open()) {
@@ -28,7 +28,7 @@ public:
         return false;
     }
 
-    static unordered_map<int, cls_Client> LoadClients(const string& fileName = "Clients.txt") {
+    static unordered_map<int, cls_Client> LoadClients(const string& fileName = "storage/Clients.txt") {
         unordered_map<int, cls_Client> clientsMap;
         fstream file;
         file.open(fileName, ios::in);
@@ -45,7 +45,7 @@ public:
         return clientsMap;
     }
 
-    static bool SaveClients(const unordered_map<int, cls_Client>& clientsMap, const string& fileName = "Clients.txt") {
+    static bool SaveClients(const unordered_map<int, cls_Client>& clientsMap, const string& fileName = "storage/Clients.txt") {
         fstream file;
         file.open(fileName, ios::out);
         if (file.is_open()) {
@@ -59,7 +59,7 @@ public:
     }
 
     // ================= Employees =================
-    static bool AddEmployeeToFile(const cls_Employee& employee, const string& fileName = "Employees.txt") {
+    static bool AddEmployeeToFile(const cls_Employee& employee, const string& fileName = "storage/Employees.txt") {
         fstream file;
         file.open(fileName, ios::out | ios::app);
         if (file.is_open()) {
@@ -72,7 +72,7 @@ public:
 
     
 static unordered_map<int, cls_Employee> LoadEmployees(
-    const string& fileName = "Employees.txt")
+    const string& fileName = "storage/Employees.txt")
 {
     unordered_map<int, cls_Employee> employeesMap;
 
@@ -120,7 +120,7 @@ static unordered_map<int, cls_Employee> LoadEmployees(
     }
     else
     {
-        cout << "ERROR: Could not open Employees.txt!" << endl;
+        cout << "ERROR: Could not open storage/Employees.txt!" << endl;
     }
 
     cout << "\nTotal Employees Loaded: "
@@ -132,7 +132,7 @@ static unordered_map<int, cls_Employee> LoadEmployees(
 }
 
 
-    static bool SaveEmployees(const unordered_map<int, cls_Employee>& employeesMap, const string& fileName = "Employees.txt") {
+    static bool SaveEmployees(const unordered_map<int, cls_Employee>& employeesMap, const string& fileName = "storage/Employees.txt") {
         fstream file;
         file.open(fileName, ios::out);
         if (file.is_open()) {
@@ -146,7 +146,7 @@ static unordered_map<int, cls_Employee> LoadEmployees(
     }
 
     // ================= Admins =================
-    static bool AddAdminToFile(const cls_Admin& admin, const string& fileName = "Admins.txt") {
+    static bool AddAdminToFile(const cls_Admin& admin, const string& fileName = "storage/Admins.txt") {
         fstream file;
         file.open(fileName, ios::out | ios::app);
         if (file.is_open()) {
@@ -157,7 +157,7 @@ static unordered_map<int, cls_Employee> LoadEmployees(
         return false;
     }
 
-    static unordered_map<int, cls_Admin> LoadAdmins(const string& fileName = "Admins.txt") {
+    static unordered_map<int, cls_Admin> LoadAdmins(const string& fileName = "storage/Admins.txt") {
         unordered_map<int, cls_Admin> adminsMap;
         fstream file;
         file.open(fileName, ios::in);
@@ -174,7 +174,7 @@ static unordered_map<int, cls_Employee> LoadEmployees(
         return adminsMap;
     }
 
-    static bool SaveAdmins(const unordered_map<int, cls_Admin>& adminsMap, const string& fileName = "Admins.txt") {
+    static bool SaveAdmins(const unordered_map<int, cls_Admin>& adminsMap, const string& fileName = "storage/Admins.txt") {
         fstream file;
         file.open(fileName, ios::out);
         if (file.is_open()) {
@@ -188,7 +188,7 @@ static unordered_map<int, cls_Employee> LoadEmployees(
     }
 
     // ================= Logs =================
-    static bool AddLoginRegisterLineToFile(const string& line, const string& fileName = "LoginRegister.txt") {
+    static bool AddLoginRegisterLineToFile(const string& line, const string& fileName = "storage/LoginRegister.txt") {
         fstream file;
         file.open(fileName, ios::out | ios::app);
         if (file.is_open()) {
@@ -199,7 +199,7 @@ static unordered_map<int, cls_Employee> LoadEmployees(
         return false;
     }
 
-    static bool AddTransferLogLineToFile(const string& line, const string& fileName = "TransferLog.txt") {
+    static bool AddTransferLogLineToFile(const string& line, const string& fileName = "storage/TransferLog.txt") {
         fstream file;
         file.open(fileName, ios::out | ios::app);
         if (file.is_open()) {

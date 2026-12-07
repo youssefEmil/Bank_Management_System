@@ -67,15 +67,13 @@ static int ReadPermissions() {
 }
 
 int main() {
-    const string adminsFile = "Admins.txt";
-    const string employeesFile = "Employees.txt";
+    const string adminsFile = "storage/Admins.txt";
+    const string employeesFile = "storage/Employees.txt";
 
     cout << "=== Admin Login ===\n";
     int enteredId = cls_InputHelper::ReadInt("  Admin ID: ");
     string enteredPass = cls_InputHelper::ReadPasswordMasked("  Admin Password: ");
 
-    // التحقق من حساب الأدمن الوحيد في Admins.txt (9001 / Admin123)
-    // ملاحظة: لو عندك cls_Authentication::login جاهز يقرأ من ملفك مباشرة يمكنك استخدامه هنا
     if (enteredId != 9001 || enteredPass != "Admin123") {
         cout << "\n  Invalid Admin credentials! Access denied.\n";
         return 1;

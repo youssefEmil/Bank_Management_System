@@ -32,7 +32,7 @@ private:
     }
 
 public:
-    static void ShowRegisterScreen(const string& fileName = "Employees.txt") {
+    static void ShowRegisterScreen(const string& fileName = "storage/Employees.txt") {
         _DrawScreenHeader("Create Account", "Register a new staff/admin account");
 
         int id = cls_InputHelper::ReadInt("  Enter ID (e.g. 9001): ");

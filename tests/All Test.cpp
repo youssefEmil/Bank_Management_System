@@ -129,7 +129,6 @@ static void ClientsAndTransactionsFlow(const string& clientFile, int activePermi
     }
 
     if (HasPermission(activePermissions, pTransactions)) {
-        // إيداع 1500 ليصبح الرصيد 3500.0
         double currentBalance = clients[1010].Get_Balance();
         clients[1010].Set_Balance(currentBalance + 1500.0);
         cout << "  -> Deposit +1500.0 executed. New balance: " << clients[1010].Get_Balance() << "\n";
@@ -137,7 +136,6 @@ static void ClientsAndTransactionsFlow(const string& clientFile, int activePermi
 
     assert(cls_FileManager::SaveClients(clients, clientFile));
 
-    // إعادة التحميل من الملف للتحقق النهائي
     unordered_map<int, cls_Client> reloaded = cls_FileManager::LoadClients(clientFile);
     assert(reloaded[1010].Get_Address() == "Maadi");
     assert(reloaded[1010].Get_Balance() == 3500.0);
@@ -149,7 +147,6 @@ int main() {
     const string empFile = "Test_All_Employees.txt";
     const string clientFile = "Test_All_Clients.txt";
 
-    // تجهيز ملف الأدمن بحساب واحد فقط (9001 / Admin123)
     SeedSingleAdmin(adminFile);
 
     cout << "=== [Step 1] Admin Login ===\n";

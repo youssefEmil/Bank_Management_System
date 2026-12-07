@@ -63,7 +63,6 @@ static void PrintClientBalances(const unordered_map<int, cls_Client>& clients, c
 int main() {
     const string txClientFile = "Test_Transactions_Clients.txt";
 
-    // 1. تجهيز عميلين ببيانات مطابقة للشروط
     unordered_map<int, cls_Client> clients;
     cls_Client sender(1010, "Omar Hassan", "Omar1234", "01012345678",
                       "omar@mail.com", "New Cairo", 5000.0);
@@ -75,27 +74,22 @@ int main() {
     assert(cls_FileManager::SaveClients(clients, txClientFile));
     PrintClientBalances(clients, "Initial Balances");
 
-    // 2. إيداع 1500 للعميل 1010 -> يصبح 6500.0
     assert(Deposit(clients, 1010, 1500.0));
     assert(clients[1010].Get_Balance() == 6500.0);
     cout << "\n[Deposit] +1500.0 to ID 1010 -> Success (6500.0)\n";
 
-    // 3. سحب 1000 من العميل 1010 -> يصبح 5500.0 (أعلى من الحد الأدنى 1500.0)
     assert(Withdraw(clients, 1010, 1000.0, 1500.0));
     assert(clients[1010].Get_Balance() == 5500.0);
     cout << "[Withdraw] -1000.0 from ID 1010 -> Success (5500.0)\n";
 
-    // محاولة سحب مبلغ يخل بالحد الأدنى (مثلاً 4500.0 يترك 1000.0 < 1500.0) -> يجب أن تُرفض
     assert(!Withdraw(clients, 1010, 4500.0, 1500.0));
     cout << "[Withdraw Guard] Rejecting withdrawal breaking min balance -> Success\n";
 
-    // 4. تحويل 2000 من العميل 1010 إلى العميل 1011 -> يصبح 1010: 3500.0 و 1011: 4000.0
     assert(Transfer(clients, 1010, 1011, 2000.0, 1500.0));
     assert(clients[1010].Get_Balance() == 3500.0);
     assert(clients[1011].Get_Balance() == 4000.0);
     cout << "[Transfer] 2000.0 from ID 1010 to ID 1011 -> Success\n";
 
-    // 5. حفظ التغييرات النهائية في الملف وإعادة قراءتها للتحقق
     assert(cls_FileManager::SaveClients(clients, txClientFile));
     unordered_map<int, cls_Client> reloaded = cls_FileManager::LoadClients(txClientFile);
     assert(reloaded[1010].Get_Balance() == 3500.0);

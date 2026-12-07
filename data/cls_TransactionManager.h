@@ -89,7 +89,7 @@ public:
         }
 
         string record = _PrepareTransferLogRecord(updatedSender, updatedReceiver, Amount);
-        cls_FileManager::AddTransferLogLineToFile(record, "TransferLog.txt");
+        cls_FileManager::AddTransferLogLineToFile(record, "storage/TransferLog.txt");
 
         return true;
     }
