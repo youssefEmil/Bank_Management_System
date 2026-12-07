@@ -5,3 +5,5 @@
 build/
 .vscode/
 Test_*.txt
+.clang-uml
+compile_commands.json
