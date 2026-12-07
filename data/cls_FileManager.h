@@ -3,9 +3,9 @@
 #include <fstream>
 #include <string>
 #include <unordered_map>
-#include "cls_Client.h"
-#include "cls_Employee.h"
-#include "cls_Admin.h"
+#include "../core/cls_Client.h"
+#include "../core/cls_Employee.h"
+#include "../core/cls_Admin.h"
 #include "cls_Parser.h"
 
 

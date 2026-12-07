@@ -4,10 +4,10 @@
 #include <limits>
 #include <cassert>
 
-#include "cls_Employee.h"
-#include "cls_Admin.h"
-#include "cls_Parser.h"
-#include "cls_InputHelper.h"
+#include "../core/cls_Employee.h"
+#include "../core/cls_Admin.h"
+#include "../data/cls_Parser.h"
+#include "../ui/cls_InputHelper.h"
 
 using namespace std;
 

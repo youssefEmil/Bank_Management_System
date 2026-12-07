@@ -1,5 +1,5 @@
 #include <iostream>
-#include "cls_LoginScreen.h"
+#include "ui/auth/cls_LoginScreen.h"
 
 using namespace std;
 

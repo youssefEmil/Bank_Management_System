@@ -2,9 +2,9 @@
 #include <iostream>
 #include <iomanip>
 #include <string>
-#include "cls_Authorization.h"
-#include "cls_Employee.h"
-#include "Global.h"
+#include "../data/cls_Authorization.h"
+#include "../core/cls_Employee.h"
+#include "../core/Global.h"
 
 using namespace std;
 

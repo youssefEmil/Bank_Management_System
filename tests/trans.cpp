@@ -3,9 +3,9 @@
 #include <unordered_map>
 #include <cassert>
 
-#include "cls_Client.h"
-#include "cls_FileManager.h"
-#include "cls_InputHelper.h"
+#include "../core/cls_Client.h"
+#include "../data/cls_FileManager.h"
+#include "../ui/cls_InputHelper.h"
 
 using namespace std;
 

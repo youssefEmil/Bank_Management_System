@@ -2,7 +2,7 @@
 #include <iostream>
 #include <fstream>
 #include <string>
-#include "cls_Screen.h"
+#include "../cls_Screen.h"
 
 using namespace std;
 

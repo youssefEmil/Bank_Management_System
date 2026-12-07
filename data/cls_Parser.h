@@ -1,9 +1,9 @@
 #pragma once
 #include <string>
 #include <vector>
-#include "cls_Admin.h"
-#include "cls_Employee.h"
-#include "cls_Client.h"
+#include "../core/cls_Admin.h"
+#include "../core/cls_Employee.h"
+#include "../core/cls_Client.h"
 
 using namespace std;
 

@@ -2,8 +2,8 @@
 
 #include <iostream>
 #include <limits>
-#include "cls_Employee.h"
-#include "Global.h"
+#include "../../core/cls_Employee.h"
+#include "../../core/Global.h"
 #include "cls_ShowEmployeesScreen.h"
 #include "cls_AddEmployeeScreen.h"
 #include "cls_DeleteEmployeeScreen.h"

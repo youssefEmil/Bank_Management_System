@@ -6,8 +6,8 @@
 #include <string>
 #include <utility>
 
-#include "cls_Validation.h"
-#include "cls_Employee.h"
+#include "../../core/cls_Validation.h"
+#include "../../core/cls_Employee.h"
 
 using namespace std;
 

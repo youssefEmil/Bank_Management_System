@@ -1,7 +1,7 @@
 #pragma once
 #include <unordered_map>
 #include <vector>
-#include "cls_Client.h"
+#include "../core/cls_Client.h"
 #include "cls_FileManager.h"    
 
 using namespace std;

@@ -1,11 +1,11 @@
 #pragma once
 #include <iostream>
 #include <string>
-#include "cls_Screen.h"
-#include "cls_InputHelper.h"
-#include "cls_Authentication.h"
-#include "cls_LoginRegister.h"
-#include "cls_MainMenuScreen.h"
+#include "../cls_Screen.h"
+#include "../cls_InputHelper.h"
+#include "../../data/cls_Authentication.h"
+#include "../../data/cls_LoginRegister.h"
+#include "../cls_MainMenuScreen.h"
 
 using namespace std;
 

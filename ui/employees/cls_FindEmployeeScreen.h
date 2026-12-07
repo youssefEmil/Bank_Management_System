@@ -3,9 +3,9 @@
 
 #include <iostream>
 
-#include "cls_EmployeeManager.h"
+#include "../../data/cls_EmployeeManager.h"
 #include "cls_EmployeeScreenHelpers.h"
-#include "Global.h"
+#include "../../core/Global.h"
 
 using namespace std;
 

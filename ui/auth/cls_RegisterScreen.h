@@ -3,10 +3,10 @@
 #include <fstream>
 #include <string>
 #include <limits>
-#include "cls_Screen.h"
-#include "cls_InputHelper.h"
-#include "cls_Admin.h"
-#include "cls_Parser.h"
+#include "../cls_Screen.h"
+#include "../cls_InputHelper.h"
+#include "../../core/cls_Admin.h"
+#include "../../data/cls_Parser.h"
 
 using namespace std;
 

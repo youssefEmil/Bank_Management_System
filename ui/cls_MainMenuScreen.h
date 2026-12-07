@@ -2,17 +2,17 @@
 #pragma once
 #include <iostream>
 #include <vector>
-#include "cls_ManageEmployeesScreen.h"
+#include "employees/cls_ManageEmployeesScreen.h"
 #include "cls_Screen.h"
-#include "cls_Authentication.h"
-#include "cls_LoginRegister.h"
-#include "cls_Employee.h"
-#include "cls_TransactionsMenuScreen.h"
-#include "cls_ClientListScreen.h"
-#include "cls_AddNewClientScreen.h"
-#include "cls_DeleteClientScreen.h"
-#include "cls_UpdateClientScreen.h"
-#include "cls_FindClientScreen.h"
+#include "../data/cls_Authentication.h"
+#include "../data/cls_LoginRegister.h"
+#include "../core/cls_Employee.h"
+#include "transactions/cls_TransactionsMenuScreen.h"
+#include "clients/cls_ClientListScreen.h"
+#include "clients/cls_AddNewClientScreen.h"
+#include "clients/cls_DeleteClientScreen.h"
+#include "clients/cls_UpdateClientScreen.h"
+#include "clients/cls_FindClientScreen.h"
 
 using namespace std;
 

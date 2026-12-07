@@ -1,10 +1,10 @@
 #pragma once
 #include <string>
 #include "cls_ClientManager.h"
-#include "cls_Client.h"
-#include "cls_Validation.h"
-#include "Global.h"
-#include "cls_Date.h"
+#include "../core/cls_Client.h"
+#include "../core/cls_Validation.h"
+#include "../core/Global.h"
+#include "../core/cls_Date.h"
 #include "cls_FileManager.h"
 
 using namespace std;

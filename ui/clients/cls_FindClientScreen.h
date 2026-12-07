@@ -1,8 +1,8 @@
 #pragma once
 #include <iostream>
-#include "cls_Screen.h"
-#include "cls_ClientManager.h"
-#include "cls_Client.h"
+#include "../cls_Screen.h"
+#include "../../data/cls_ClientManager.h"
+#include "../../core/cls_Client.h"
 
 using namespace std;
 
