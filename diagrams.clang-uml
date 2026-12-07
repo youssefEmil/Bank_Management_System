@@ -1,0 +1,22 @@
+
+compilation_database_dir: .
+output_directory: diagrams
+
+add_compile_flags:
+  - "-isystem"
+  - "C:/msys64/ucrt64/include/c++/16.1.0"
+  - "-isystem"
+  - "C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32"
+  - "-isystem"
+  - "C:/msys64/ucrt64/include/c++/16.1.0/backward"
+  - "-isystem"
+  - "C:/msys64/ucrt64/lib/clang/22/include"
+  - "-isystem"
+  - "C:/msys64/ucrt64/include"
+
+diagrams:
+  bank_class_diagram:
+    type: class
+    glob:
+      - Main_Program.cpp
+    generate_method_arguments: abbreviated

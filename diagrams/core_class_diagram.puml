@@ -1,0 +1,125 @@
+@startuml
+class "cls_Person" as C_0009182483010537405897
+class C_0009182483010537405897 {
++cls_Person() : void
++cls_Person(int ID, cons...) : void
++~cls_Person() = default : void
+..
++Get_Address() const : string
++Get_Email() const : string
++Get_ID() const : int
++Get_Name() const : string
++Get_Password() const : string
++Get_Phone() const : string
++Set_Address(const string...) : void
++Set_Email(const string...) : void
++Set_ID(int ID) : void
++Set_Name(const string...) : void
++Set_Password(const string...) : void
++Set_Phone(const string...) : void
+__
+#_Address : string
+#_Email : string
+#_ID : int
+#_Name : string
+#_Password : string
+#_Phone : string
+}
+class "cls_Employee" as C_0013872286693659286476
+class C_0013872286693659286476 {
++cls_Employee() : void
++cls_Employee(int id, cons...) : void
+..
+{static} +GetEmptyEmployee() : cls_Employee
++Get_Permissions() const : int
++Get_Salary() const : double
++HasPermission(Permissions ...) const : bool
++IsEmpty() const : bool
++Set_Permissions(int permissions) : void
++Set_Salary(double salary) : void
+__
+-_Permissions : int
+-_Salary : double
+}
+class "cls_Client" as C_0005058858315150793883
+class C_0005058858315150793883 {
++cls_Client() : void
++cls_Client(int id, cons...) : void
+..
++Get_Balance() const : double
++Set_Balance(double balance) : void
+__
+-_Balance : double
+}
+class "cls_Admin" as C_0006779623637934766419
+class C_0006779623637934766419 {
++cls_Admin() : void
++cls_Admin(int id, cons...) : void
+__
+}
+class "cls_EmployeeManager" as C_0017714435719269802259
+class C_0017714435719269802259 {
++cls_EmployeeManager() : void
+..
++AddEmployee(const cls_Em...) : bool
++DeleteEmployee(int id) : bool
++FindEmployee(int id) const : const cls_Employee *
++GetAllEmployees() const : std::vector<cls_Employee>
++GetTotalSalaries() const : double
++IsEmployeeExist(int id) const : bool
++UpdateEmployee(const cls_Em...) : bool
+__
+-_employeesMap : unordered_map<int,cls_Employee>
+}
+class "cls_AdminManager" as C_0013359765764696742370
+class C_0013359765764696742370 {
++cls_AdminManager() : void
+..
++AddAdmin(const cls_Ad...) : bool
++DeleteAdmin(int id) : bool
++FindAdmin(int id) const : const cls_Admin *
++GetAllAdmins() const : std::vector<cls_Admin>
++GetTotalSalaries() const : double
++IsAdminExist(int id) const : bool
++UpdateAdmin(const cls_Ad...) : bool
+__
+-_adminsMap : unordered_map<int,cls_Admin>
+}
+class "cls_ClientManager" as C_0012492676582025466842
+class C_0012492676582025466842 {
++cls_ClientManager() : void
+..
++AddClient(const cls_Cl...) : bool
++DeleteClient(int id) : bool
++FindClient(int id) const : const cls_Client *
++GetAllClients() const : std::vector<cls_Client>
++GetTotalBalances() const : double
++IsClientExist(int id) const : bool
++UpdateClient(const cls_Cl...) : bool
+__
+-_clientsMap : unordered_map<int,cls_Client>
+}
+class "cls_TransactionManager" as C_0002882713089105957899
+class C_0002882713089105957899 {
++cls_TransactionManager(cls_ClientMa...) : void
+..
++Deposit(int ID, doub...) : bool
++GetTotalBalances() const : double
++Transfer(int SenderID...) : bool
++Withdraw(int ID, doub...) : bool
+{static} -_PrepareTransferLogRecord(const cls_Cl...) : string
+__
+-_ClientManager : cls_ClientManager *
+}
+C_0009182483010537405897 <|-- C_0013872286693659286476
+C_0009182483010537405897 <|-- C_0005058858315150793883
+C_0013872286693659286476 <|-- C_0006779623637934766419
+C_0017714435719269802259 o-- C_0013872286693659286476 : -_employeesMap
+C_0013359765764696742370 o-- C_0006779623637934766419 : -_adminsMap
+C_0012492676582025466842 o-- C_0005058858315150793883 : -_clientsMap
+C_0002882713089105957899 ..> C_0005058858315150793883
+C_0002882713089105957899 --> C_0012492676582025466842 : -_ClientManager
+
+'Generated with clang-uml, version 0.6.3
+'LLVM version clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+@enduml

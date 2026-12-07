@@ -1,0 +1,487 @@
+@startuml
+class "std::string" as C_0015942794692556712278
+class C_0015942794692556712278 {
+__
+}
+class "std::vector<std::string>" as C_0008261390615332338001
+class C_0008261390615332338001 {
+__
+}
+class "std::unordered_map<int,cls_Client>" as C_0017453098398863411310
+class C_0017453098398863411310 {
+__
+}
+class "std::unordered_map<int,cls_Employee>" as C_0008463539162374781591
+class C_0008463539162374781591 {
+__
+}
+class "std::unordered_map<int,cls_Admin>" as C_0004240686857450801748
+class C_0004240686857450801748 {
+__
+}
+class "std::vector<cls_Employee>" as C_0011112880675723520236
+class C_0011112880675723520236 {
+__
+}
+class "std::vector<cls_Admin>" as C_0001817175551021939353
+class C_0001817175551021939353 {
+__
+}
+class "std::vector<cls_Client>" as C_0011146882569465671641
+class C_0011146882569465671641 {
+__
+}
+class "std::vector<_enMainMenuOptions>" as C_0013610814102106248509
+class C_0013610814102106248509 {
+__
+}
+class "cls_Person" as C_0009182483010537405897
+class C_0009182483010537405897 {
++cls_Person() : void
++cls_Person(int ID, cons...) : void
++~cls_Person() = default : void
+..
++Get_Address() const : string
++Get_Email() const : string
++Get_ID() const : int
++Get_Name() const : string
++Get_Password() const : string
++Get_Phone() const : string
++Set_Address(const string...) : void
++Set_Email(const string...) : void
++Set_ID(int ID) : void
++Set_Name(const string...) : void
++Set_Password(const string...) : void
++Set_Phone(const string...) : void
+__
+#_Address : string
+#_Email : string
+#_ID : int
+#_Name : string
+#_Password : string
+#_Phone : string
+}
+class "cls_Validation" as C_0002202799148709899951
+class C_0002202799148709899951 {
+-cls_Validation() = default : void
+..
+{static} +IsLengthInRange(const string...) : bool
+{static} +IsNumberInRange(double value...) : bool
+{static} +IsValidAddress(const string...) : bool
+{static} +IsValidBalance(double balance) : bool
+{static} +IsValidName(const string...) : bool
+{static} +IsValidPassword(const string...) : bool
+{static} +IsValidPhone(const string...) : bool
+{static} +IsValidSalary(double salary) : bool
+__
+}
+class "cls_Employee" as C_0013872286693659286476
+class C_0013872286693659286476 {
++cls_Employee() : void
++cls_Employee(int id, cons...) : void
+..
+{static} +GetEmptyEmployee() : cls_Employee
++Get_Permissions() const : int
++Get_Salary() const : double
++HasPermission(Permissions ...) const : bool
++IsEmpty() const : bool
++Set_Permissions(int permissions) : void
++Set_Salary(double salary) : void
+__
+-_Permissions : int
+-_Salary : double
+}
+enum "cls_Employee::Permissions" as C_0009407195353112007242
+enum C_0009407195353112007242 {
+List_Clients
+Find_Client
+Add_Client
+Update_Client
+Delete_Client
+Transactions
+Manage_Employees
+All
+}
+class "cls_Client" as C_0005058858315150793883
+class C_0005058858315150793883 {
++cls_Client() : void
++cls_Client(int id, cons...) : void
+..
++Get_Balance() const : double
++Set_Balance(double balance) : void
+__
+-_Balance : double
+}
+class "cls_Admin" as C_0006779623637934766419
+class C_0006779623637934766419 {
++cls_Admin() : void
++cls_Admin(int id, cons...) : void
+__
+}
+class "cls_Parser" as C_0010021195417821759419
+class C_0010021195417821759419 {
+-cls_Parser() = default : void
+..
+{static} +AdminToLine(const cls_Ad...) : string
+{static} +ClientToLine(const cls_Cl...) : string
+{static} +EmployeeToLine(const cls_Em...) : string
+{static} +ParseAdmin(const string...) : cls_Admin
+{static} +ParseClient(const string...) : cls_Client
+{static} +ParseEmployee(const string...) : cls_Employee
+{static} +Split(const string...) : std::vector<string>
+__
+}
+class "cls_FileManager" as C_0005890510535853469233
+class C_0005890510535853469233 {
+-cls_FileManager() = default : void
+..
+{static} +AddAdminToFile(const cls_Ad...) : bool
+{static} +AddClientToFile(const cls_Cl...) : bool
+{static} +AddEmployeeToFile(const cls_Em...) : bool
+{static} +AddLoginRegisterLineToFile(const string...) : bool
+{static} +AddTransferLogLineToFile(const string...) : bool
+{static} +LoadAdmins(const string...) : std::unordered_map<int,cls_Admin>
+{static} +LoadClients(const string...) : std::unordered_map<int,cls_Client>
+{static} +LoadEmployees(const string...) : std::unordered_map<int,cls_Employee>
+{static} +SaveAdmins(const std::u...) : bool
+{static} +SaveClients(const std::u...) : bool
+{static} +SaveEmployees(const std::u...) : bool
+__
+}
+class "cls_EmployeeManager" as C_0017714435719269802259
+class C_0017714435719269802259 {
++cls_EmployeeManager() : void
+..
++AddEmployee(const cls_Em...) : bool
++DeleteEmployee(int id) : bool
++FindEmployee(int id) const : const cls_Employee *
++GetAllEmployees() const : std::vector<cls_Employee>
++GetTotalSalaries() const : double
++IsEmployeeExist(int id) const : bool
++UpdateEmployee(const cls_Em...) : bool
+__
+-_employeesMap : unordered_map<int,cls_Employee>
+}
+class "cls_AdminManager" as C_0013359765764696742370
+class C_0013359765764696742370 {
++cls_AdminManager() : void
+..
++AddAdmin(const cls_Ad...) : bool
++DeleteAdmin(int id) : bool
++FindAdmin(int id) const : const cls_Admin *
++GetAllAdmins() const : std::vector<cls_Admin>
++GetTotalSalaries() const : double
++IsAdminExist(int id) const : bool
++UpdateAdmin(const cls_Ad...) : bool
+__
+-_adminsMap : unordered_map<int,cls_Admin>
+}
+class "cls_Authentication" as C_0014912096210853973664
+class C_0014912096210853973664 {
+-cls_Authentication() = default : void
+..
+{static} +Logout() : void
+{static} +checkLogin() : bool
+{static} +login(int id, cons...) : bool
+__
+}
+class "cls_Authorization" as C_0017540008813448651693
+class C_0017540008813448651693 {
+-cls_Authorization() = default : void
+..
+{static} +is_authorized(cls_Employee...) : bool
+__
+}
+class "cls_Screen" as C_0017343939118959735544
+class C_0017343939118959735544 {
+{static} #_CheckAccessRights(cls_Employee...) : bool
+{static} #_DrawScreenHeader(const string...) : void
+{static} #_PrintErrorColor() : void
+{static} #_PrintHeaderColor() : void
+{static} #_PrintInfoColor() : void
+{static} #_PrintSuccessColor() : void
+{static} #_PrintWarnColor() : void
+{static} #_ResetColor() : void
+{static} #_SetColor(const string...) : void
+__
+}
+class "cls_InputHelper" as C_0008658856483150124256
+class C_0008658856483150124256 {
+{static} +ReadInt(const string...) : int
+{static} +ReadPasswordMasked(const string...) : string
+__
+}
+class "cls_Date" as C_0008134426885482982136
+class C_0008134426885482982136 {
+{static} +GetSystemDateTimeString() : string
+__
+}
+class "cls_LoginRegister" as C_0005185448557083283276
+class C_0005185448557083283276 {
+-cls_LoginRegister() = default : void
+..
+{static} +RecordLogin() : bool
+{static} +RecordLogout() : bool
+{static} -_PrepareLoginRegisterLine(const string...) : string
+__
+}
+class "cls_EmployeeScreenHelpers" as C_0016793991266981298705
+class C_0016793991266981298705 {
+-cls_EmployeeScreenHelpers() = default : void
+..
+{static} +ClearInputLine() : void
+{static} +DisplayEmployee(const cls_Em...) : void
+{static} +PrintPermissions(int permissions) : void
+{static} +ReadDouble(const string...) : double
+{static} +ReadInt(const string...) : int
+{static} +ReadLine(const string...) : string
+{static} +ReadPermissions() : int
+{static} +ReadValidAddress(string & value) : bool
+{static} +ReadValidName(string & value) : bool
+{static} +ReadValidPassword(string & value) : bool
+{static} +ReadValidPhone(string & value) : bool
+{static} +ReadValidSalary() : double
+{static} +ReadYesNo(const string...) : bool
+__
+}
+class "cls_ShowEmployeesScreen" as C_0015672379397687240522
+class C_0015672379397687240522 {
+-cls_ShowEmployeesScreen() = default : void
+..
+{static} +ShowEmployeesListScreen() : void
+__
+}
+class "cls_AddEmployeeScreen" as C_0004334056955681762315
+class C_0004334056955681762315 {
+-cls_AddEmployeeScreen() = default : void
+..
+{static} +ShowAddEmployeeScreen() : void
+__
+}
+class "cls_DeleteEmployeeScreen" as C_0002154739015754180571
+class C_0002154739015754180571 {
+-cls_DeleteEmployeeScreen() = default : void
+..
+{static} +ShowDeleteEmployeeScreen() : void
+__
+}
+class "cls_UpdateEmployeeScreen" as C_0010977318298824079837
+class C_0010977318298824079837 {
+-cls_UpdateEmployeeScreen() = default : void
+..
+{static} +ShowUpdateEmployeeScreen() : void
+__
+}
+class "cls_FindEmployeeScreen" as C_0010472470283252994819
+class C_0010472470283252994819 {
+-cls_FindEmployeeScreen() = default : void
+..
+{static} +ShowFindEmployeeScreen() : void
+__
+}
+class "cls_ManageEmployeesScreen" as C_0013993965177618433620
+class C_0013993965177618433620 {
+-cls_ManageEmployeesScreen() = default : void
+..
+{static} +ShowManageEmployeesScreen() : void
+{static} -_PrintMenu() : void
+__
+}
+class "cls_ClientManager" as C_0012492676582025466842
+class C_0012492676582025466842 {
++cls_ClientManager() : void
+..
++AddClient(const cls_Cl...) : bool
++DeleteClient(int id) : bool
++FindClient(int id) const : const cls_Client *
++GetAllClients() const : std::vector<cls_Client>
++GetTotalBalances() const : double
++IsClientExist(int id) const : bool
++UpdateClient(const cls_Cl...) : bool
+__
+-_clientsMap : unordered_map<int,cls_Client>
+}
+class "cls_TransactionManager" as C_0002882713089105957899
+class C_0002882713089105957899 {
++cls_TransactionManager(cls_ClientMa...) : void
+..
++Deposit(int ID, doub...) : bool
++GetTotalBalances() const : double
++Transfer(int SenderID...) : bool
++Withdraw(int ID, doub...) : bool
+{static} -_PrepareTransferLogRecord(const cls_Cl...) : string
+__
+-_ClientManager : cls_ClientManager *
+}
+class "cls_DepositScreen" as C_0014626446427274425206
+class C_0014626446427274425206 {
+{static} +ShowDepositScreen(cls_ClientMa...) : void
+__
+}
+class "cls_WithdrawScreen" as C_0003485173343083229562
+class C_0003485173343083229562 {
+{static} +ShowWithdrawScreen(cls_ClientMa...) : void
+__
+}
+class "cls_TransferScreen" as C_0015630431622372971731
+class C_0015630431622372971731 {
+{static} +ShowTransferScreen(cls_ClientMa...) : void
+__
+}
+class "cls_TotalBalancesScreen" as C_0014214148313495392095
+class C_0014214148313495392095 {
+{static} +ShowTotalBalancesScreen(const cls_Tr...) : void
+__
+}
+class "cls_TransactionsMenuScreen" as C_0013182199975795629734
+class C_0013182199975795629734 {
+{static} +ShowTransactionsMenuScreen() : void
+{static} -_GoBackToTransactionsMenu() : void
+{static} -_PerformTransactionsOption(_enTransacti...) : void
+__
+}
+enum "cls_TransactionsMenuScreen::_enTransactionsOptions" as C_0018374021079629869575
+enum C_0018374021079629869575 {
+eDeposit
+eWithdraw
+eTransfer
+eTotalBalances
+eMainMenu
+}
+class "cls_ClientListScreen" as C_0008550788564212698047
+class C_0008550788564212698047 {
+{static} +ShowClientListScreen() : void
+{static} -_PrintClientRow(const cls_Cl...) : void
+__
+}
+class "cls_AddNewClientScreen" as C_0018096659670932430780
+class C_0018096659670932430780 {
+{static} +ShowAddNewClientScreen() : void
+{static} -_PrintClientCard(const cls_Cl...) : void
+__
+}
+class "cls_DeleteClientScreen" as C_0009733037153951884588
+class C_0009733037153951884588 {
+{static} +ShowDeleteClientScreen() : void
+__
+}
+class "cls_UpdateClientScreen" as C_0003499343698617814378
+class C_0003499343698617814378 {
+{static} +ShowUpdateClientScreen() : void
+__
+}
+class "cls_FindClientScreen" as C_0011489014757929900676
+class C_0011489014757929900676 {
+{static} +ShowFindClientScreen() : void
+__
+}
+class "cls_MainMenuScreen" as C_0008227586421212224146
+class C_0008227586421212224146 {
+{static} +ShowMainMenuScreen() : void
+{static} -_GetAvailableOptions() : std::vector<_enMainMenuOptions>
+{static} -_GoBackToMainMenu() : void
+{static} -_PerformMainMenuOption(_enMainMenuO...) : void
+{static} -_PrintMenuOptions(const std::v...) : void
+__
+}
+enum "cls_MainMenuScreen::_enMainMenuOptions" as C_0000673606326182982274
+enum C_0000673606326182982274 {
+eShowClients
+eAddClient
+eDeleteClient
+eUpdateClient
+eFindClient
+eTransactions
+eManageEmployees
+eLogout
+}
+class "cls_LoginScreen" as C_0006443741989663450965
+class C_0006443741989663450965 {
+{static} +ShowLoginScreen() : bool
+__
+}
+C_0008261390615332338001 ..> C_0015942794692556712278
+C_0017453098398863411310 ..> C_0005058858315150793883
+C_0008463539162374781591 ..> C_0013872286693659286476
+C_0004240686857450801748 ..> C_0006779623637934766419
+C_0011112880675723520236 ..> C_0013872286693659286476
+C_0001817175551021939353 ..> C_0006779623637934766419
+C_0011146882569465671641 ..> C_0005058858315150793883
+C_0009182483010537405897 o-- C_0015942794692556712278 : #_Name
+C_0009182483010537405897 o-- C_0015942794692556712278 : #_Password
+C_0009182483010537405897 o-- C_0015942794692556712278 : #_Phone
+C_0009182483010537405897 o-- C_0015942794692556712278 : #_Email
+C_0009182483010537405897 o-- C_0015942794692556712278 : #_Address
+C_0002202799148709899951 ..> C_0015942794692556712278
+C_0013872286693659286476 ..> C_0015942794692556712278
+C_0013872286693659286476 ..> C_0009407195353112007242
+C_0009182483010537405897 <|-- C_0013872286693659286476
+C_0009407195353112007242 --+ C_0013872286693659286476
+C_0005058858315150793883 ..> C_0015942794692556712278
+C_0009182483010537405897 <|-- C_0005058858315150793883
+C_0006779623637934766419 ..> C_0015942794692556712278
+C_0013872286693659286476 <|-- C_0006779623637934766419
+C_0010021195417821759419 ..> C_0015942794692556712278
+C_0010021195417821759419 ..> C_0008261390615332338001
+C_0010021195417821759419 ..> C_0005058858315150793883
+C_0010021195417821759419 ..> C_0013872286693659286476
+C_0010021195417821759419 ..> C_0006779623637934766419
+C_0005890510535853469233 ..> C_0005058858315150793883
+C_0005890510535853469233 ..> C_0015942794692556712278
+C_0005890510535853469233 ..> C_0017453098398863411310
+C_0005890510535853469233 ..> C_0013872286693659286476
+C_0005890510535853469233 ..> C_0008463539162374781591
+C_0005890510535853469233 ..> C_0006779623637934766419
+C_0005890510535853469233 ..> C_0004240686857450801748
+C_0017714435719269802259 ..> C_0013872286693659286476
+C_0017714435719269802259 ..> C_0011112880675723520236
+C_0017714435719269802259 o-- C_0008463539162374781591 : -_employeesMap
+C_0013359765764696742370 ..> C_0006779623637934766419
+C_0013359765764696742370 ..> C_0001817175551021939353
+C_0013359765764696742370 o-- C_0004240686857450801748 : -_adminsMap
+C_0014912096210853973664 ..> C_0015942794692556712278
+C_0017540008813448651693 ..> C_0009407195353112007242
+C_0017343939118959735544 ..> C_0015942794692556712278
+C_0017343939118959735544 ..> C_0009407195353112007242
+C_0008658856483150124256 ..> C_0015942794692556712278
+C_0008134426885482982136 ..> C_0015942794692556712278
+C_0005185448557083283276 ..> C_0015942794692556712278
+C_0016793991266981298705 ..> C_0015942794692556712278
+C_0016793991266981298705 ..> C_0013872286693659286476
+C_0012492676582025466842 ..> C_0005058858315150793883
+C_0012492676582025466842 ..> C_0011146882569465671641
+C_0012492676582025466842 o-- C_0017453098398863411310 : -_clientsMap
+C_0002882713089105957899 ..> C_0005058858315150793883
+C_0002882713089105957899 ..> C_0015942794692556712278
+C_0002882713089105957899 --> C_0012492676582025466842 : -_ClientManager
+C_0014626446427274425206 ..> C_0012492676582025466842
+C_0014626446427274425206 ..> C_0002882713089105957899
+C_0017343939118959735544 <|-- C_0014626446427274425206
+C_0003485173343083229562 ..> C_0012492676582025466842
+C_0003485173343083229562 ..> C_0002882713089105957899
+C_0017343939118959735544 <|-- C_0003485173343083229562
+C_0015630431622372971731 ..> C_0012492676582025466842
+C_0015630431622372971731 ..> C_0002882713089105957899
+C_0017343939118959735544 <|-- C_0015630431622372971731
+C_0014214148313495392095 ..> C_0002882713089105957899
+C_0017343939118959735544 <|-- C_0014214148313495392095
+C_0013182199975795629734 ..> C_0018374021079629869575
+C_0013182199975795629734 ..> C_0012492676582025466842
+C_0017343939118959735544 <|-- C_0013182199975795629734
+C_0018374021079629869575 --+ C_0013182199975795629734
+C_0008550788564212698047 ..> C_0005058858315150793883
+C_0017343939118959735544 <|-- C_0008550788564212698047
+C_0018096659670932430780 ..> C_0005058858315150793883
+C_0017343939118959735544 <|-- C_0018096659670932430780
+C_0017343939118959735544 <|-- C_0009733037153951884588
+C_0017343939118959735544 <|-- C_0003499343698617814378
+C_0017343939118959735544 <|-- C_0011489014757929900676
+C_0008227586421212224146 ..> C_0013610814102106248509
+C_0008227586421212224146 ..> C_0000673606326182982274
+C_0017343939118959735544 <|-- C_0008227586421212224146
+C_0000673606326182982274 --+ C_0008227586421212224146
+C_0017343939118959735544 <|-- C_0006443741989663450965
+
+'Generated with clang-uml, version 0.6.3
+'LLVM version clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+@enduml
